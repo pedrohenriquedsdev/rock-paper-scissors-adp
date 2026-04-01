@@ -2,57 +2,65 @@
 {
     class Jogador
     {
-     public static int Escolha()
+        public static int Escolha()
+        {
+            while (true)
             {
-                while (true)
+                Console.ForegroundColor = ConsoleColor.Yellow;
+                Console.WriteLine("<<<<< Escolha sua Jogada dentre as opções >>>>>");
+                Console.WriteLine("1 - Pedra");
+                Console.WriteLine("2 - Papel");
+                Console.WriteLine("3 - Tesoura");
+                Console.ResetColor();
+
+                string? strJogadaUsuario = Console.ReadLine();
+
+                if (string.IsNullOrWhiteSpace(strJogadaUsuario))
                 {
-                    Console.WriteLine("<<<<< Escolha sua Jogada dentre as opções >>>>>");
-                    Console.WriteLine("1 - Pedra");
-                    Console.WriteLine("2 - Papel");
-                    Console.WriteLine("3 - Tesoura");
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Selecione uma opção válida!");
+                    Console.ResetColor();
+                    continue;
+                }
 
-                    //conferindo o que o jogador jogou
-                    string? strJogadaUsuario = Console.ReadLine();
+                else if (strJogadaUsuario == "1" || strJogadaUsuario == "2" || strJogadaUsuario == "3")
+                {
+                    int jogadaUsuario = Convert.ToInt32(strJogadaUsuario);
 
-                    if (string.IsNullOrWhiteSpace(strJogadaUsuario))
+                    Console.ForegroundColor = ConsoleColor.Green;
+
+                    switch (jogadaUsuario)
                     {
-                        Console.WriteLine("Selecione uma opção válida!");
-                        continue;
+                        case 1:
+                            Console.WriteLine("Jogador escolheu: Pedra");
+                            break;
+
+                        case 2:
+                            Console.WriteLine("Jogador escolheu: Papel");
+                            break;
+
+                        case 3:
+                            Console.WriteLine("Jogador escolheu: Tesoura");
+                            break;
+
+                        default:
+                            Console.ForegroundColor = ConsoleColor.Red;
+                            Console.WriteLine("Erro Desconhecido!");
+                            break;
                     }
 
-                    //conferindo o que o jogador jogou
-                    else if (strJogadaUsuario == "1" || strJogadaUsuario == "2" || strJogadaUsuario == "3")
-                    {
-                        int jogadaUsuario = Convert.ToInt32(strJogadaUsuario);
+                    Console.ResetColor();
+                    return jogadaUsuario;
+                }
 
-                        switch (jogadaUsuario)
-                        {
-                            case 1:
-                                Console.WriteLine("Jogador escolheu: Pedra");
-                                break;
-
-                            case 2:
-                                Console.WriteLine("Jogador escolheu: Papel");
-                                break;
-
-                            case 3:
-                                Console.WriteLine("Jogador escolheu: Tesoura");
-                                break;
-
-                            default:
-                                Console.WriteLine("Erro Desconhecido!");
-                                break;
-                        }
-
-                        return jogadaUsuario;
-                    }
-
-                    else
-                    {
-                        Console.WriteLine("Selecione uma opção de 1 a 3");
-                        continue;
-                    }
+                else
+                {
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Selecione uma opção de 1 a 3");
+                    Console.ResetColor();
+                    continue;
                 }
             }
+        }
     }
 }
